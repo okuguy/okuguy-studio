@@ -1,0 +1,177 @@
+/* REGLAGES GENERAUX */
+
+/* Adaptation mobile : 1 seule colonne sur petit écran */
+@media (max-width: 768px) {
+  .grille-projets {
+    grid-template-columns: 1fr;
+  }
+  .projet.paysage {
+    width: 100%;
+  }
+}
+
+body {
+  font-family: 'funnel-sans-regular', sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+
+
+/* BARRE DE MENU */
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+    --fond: rgb(254, 251, 247);
+    --texte: rgb(9, 0, 0);
+}
+
+:root[data-theme="dark"] {
+    --fond: #000;
+    --texte: #fff;
+    color-scheme: dark;
+}
+
+::-moz-selection { /*@bugfix mozilla*/
+    background: coral;
+    color: #000000
+}
+::selection { /* effet souris  */
+    background: coral;
+    color: #000000
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+
+.menu-bloc {
+  position: fixed; /* Rend le bloc fixe par rapport à la fenêtre */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;   /* S'assure que le bloc passe au-dessus des autres */
+  font-size:clamp(0.5rem, 1.5vw + 0.5rem, 1.5rem);
+  margin: 24px;
+  color: var(--texte);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+a {
+    text-decoration: none; /* Supprime le soulignement */
+    color: inherit;        /* Fait hériter le lien de la couleur du texte parent */
+}
+
+/* Par défaut : on cache le texte de survol */
+.noms .au-survol {
+    display: none;
+}
+
+/* Au survol du conteneur : */
+/* 1. On cache le texte par défaut */
+.noms:hover .par-defaut {
+    display: none;
+}
+
+/* 2. On affiche le texte caché */
+.noms:hover .au-survol {
+    display: inline;
+}
+
+.menu-bloc a:hover {
+    font-weight: 400;
+    font-style: italic;
+    color: coral;
+}
+
+.nav-menu a {
+    display: inline-block;
+    text-align: right;
+    width: 8.5rem;
+}
+
+.nav-menu .about {
+    width: 5.7rem;
+}
+
+.menu-bkg {
+    display: block;
+    width: fit-content;
+    background: none;
+    border: 0;
+    font: inherit;                   /* reprend la taille et la graisse du menu */
+    color: inherit;
+    cursor: pointer;
+}
+
+.menu-bkg:hover {
+    font-weight: 400;
+    font-style: italic;
+    color: coral;
+}
+
+
+/* CONTENU DE LA PAGE */
+
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;   /* comble les trous avec les images suivantes */
+  gap: 40px;
+  padding: 120px 16px 40px 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.projet {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.projet img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.projet:hover img {
+  transform: scale(0.2);
+}
+
+/* Quand l'image est plus large que haute (défini par index.js) */
+.projet.paysage {
+  grid-column: 1 / -1; /* Prend toute la largeur (les 2 colonnes) */
+  justify-self: center; /* Centre le bloc sur la ligne */
+  width: 70%; /* Ajuste la largeur de l'image paysage (mettez 100% si vous la voulez plein cadre) */
+}
+
+.projet-titre { /* Titre du projet qui apparaît au survol de l'image */
+  position: absolute;
+  inset: 0;                    /* couvre l'image sans modifier la grille */
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  padding: 0 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(0.5rem, 1.5vw + 0.5rem, 1.5rem);   /* comme les titres de works */
+  color: coral;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.projet:hover .projet-titre,
+.projet:focus-visible .projet-titre {
+  opacity: 1;
+}

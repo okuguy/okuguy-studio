@@ -1,0 +1,171 @@
+/* REGLAGES GENERAUX */
+
+* { /* rénitialisation des marges */
+  margin: 0;
+  padding: 0;
+}
+
+:root { /* thème clair */
+    --fond: rgb(254, 251, 247);
+    --texte: rgb(9, 0, 0);
+}
+
+:root[data-theme="dark"] { /* thème sombre */
+    --fond: #000;
+    --texte: #fff;
+    color-scheme: dark;
+}
+
+::-moz-selection { /* changement de la couleur de la sélection sur mozilla */
+    background: coral;
+    color: #000000
+}
+::selection { /* changement de la couleur de la sélection */
+    background: coral;
+    color: #000000
+}
+
+body { /* définition de la typographie générale */
+  font-family: 'funnel-sans-regular', sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+
+html, body { /* la page occupe exactement la hauteur de la fenêtre, il n'y a pas de défilement */
+    height: 100%;
+    overflow: hidden;
+}
+
+
+/* BARRE DE MENU */
+
+.menu-bloc { /* Réglages du menu en haut de page */
+  position: fixed; /* Rend le bloc fixe par rapport à la fenêtre */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;   /* S'assure que le bloc passe au-dessus des autres */
+  font-size:clamp(0.5rem, 1.5vw + 0.5rem, 1.5rem);
+  margin: 24px;
+  color: var(--texte);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+a { /* enlève l'aspect par défaut des liens */
+    text-decoration: none; /* Supprime le soulignement */
+    color: inherit;        /* Fait hériter le lien de la couleur du texte parent */
+}
+
+/* Par défaut : on cache le texte de survol */
+.noms .au-survol {
+    display: none;
+}
+
+/* Au survol du conteneur : */
+/* 1. On cache le texte par défaut */
+.noms:hover .par-defaut {
+    display: none;
+}
+
+/* 2. On affiche le texte caché */
+.noms:hover .au-survol {
+    display: inline;
+}
+
+.menu-bloc a:hover { /* Changement de style au survol */
+    font-weight: 400;
+    font-style: italic;
+    color: coral;
+}
+
+.content a:hover { /* Changement du style du texte au survol */
+    font-weight: 400;
+    font-style: italic;
+    color: coral;
+}
+
+.nav-menu a {
+    display: inline-block;
+    text-align: right;
+    width: 8.5rem;
+}
+
+.nav-menu .about {
+    width: 5.7rem;
+}
+
+.menu-bkg { /* bouton pour passer du mode clair au mode sombre */
+    display: block;
+    width: fit-content;
+    background: none;
+    border: 0;
+    font: inherit;                   /* reprend la taille et la graisse du menu */
+    color: inherit;
+    cursor: pointer;
+}
+
+.menu-bkg:hover { /* Même style que les liens au survol */
+    font-weight: 400;
+    font-style: italic;
+    color: coral;
+}
+
+
+/* CONTENU DE LA PAGE */
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* 2 colonnes égales */
+    grid-template-rows: auto;      /* la ligne prend la hauteur de l'image… */
+    align-content: center;         /* …et est centrée verticalement dans la page */
+    gap: 20px;
+    height: 100vh;
+    height: 100dvh;   /* corrige la hauteur sur mobile (barre d'adresse) */
+    box-sizing: border-box;
+    padding: 0 20px;
+    font-size: clamp(0.5rem, 1.5vw + 0.5rem, 1.5rem);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 95%;
+}
+
+.colonne-texte { /* Colonne de gauche */
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0;
+}
+
+.presentation { /* Changement de police pour le texte de présentation */
+    font-family: "Libre Baskerville", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(0.5rem, 1.5vw + 0.5rem, 2rem);
+    line-height: 1.2;
+}
+
+.infos {
+    margin-top: auto;   /* pousse le bloc tout en bas de la colonne */
+    font-size: clamp(0.5rem, 1.5vw + 0.5rem, 1.5rem);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.4;
+}
+
+/* Colonne de droite : image centrée horizontalement et verticalement */
+.colonne-image {
+    display: flex;
+    align-items: center;       /* centrage vertical */
+    justify-content: center;   /* centrage horizontal */
+}
+
+.colonne-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 60vh;
+    width: auto;
+    height: auto;
+}
